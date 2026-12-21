@@ -47,6 +47,20 @@ export const shotsFor = (project: Project): Shot[] => {
 /** Order matters: it is the order of the Selected Work stack. */
 export const projects: Project[] = [
     {
+        id: 'kamisori',
+        title: 'Kamisori',
+        blurb: 'E-commerce for a local brand in Myanmar',
+        desc: '"Embrace the Future." The commerce platform for a local clothing brand in Myanmar, with a secure, scalable backend designed around data integrity on PostgreSQL, Supabase, and Edge Functions.',
+        year: '2024',
+        kind: 'E-commerce',
+        tech: ['PostgreSQL', 'Supabase', 'Edge Functions'],
+        links: [{ label: 'Visit website', href: 'https://www.kamisorism.com/' }],
+        image: '/media/kamisori.jpg',
+        imageAlt: 'Kamisori homepage: a black and white campaign frame with the line All about Kamisori.',
+        imageRatio: 1440 / 900,
+        visual: { bg: '#1B1B1F', fg: '#FFF6EA', accent: '#F6C945', pattern: 'stripes' },
+    },
+    {
         id: 'headroom',
         title: 'HeadRoom',
         blurb: 'An inclusive workspace for different ways of working',
@@ -141,20 +155,6 @@ export const projects: Project[] = [
             ],
         },
         visual: { bg: '#3563E9', fg: '#FFF6EA', accent: '#FFF6EA', pattern: 'dots' },
-    },
-    {
-        id: 'kamisori',
-        title: 'Kamisori',
-        blurb: 'E-commerce for a local brand in Myanmar',
-        desc: '"Embrace the Future." The commerce platform for a local clothing brand in Myanmar, with a secure, scalable backend designed around data integrity on PostgreSQL, Supabase, and Edge Functions.',
-        year: '2024',
-        kind: 'E-commerce',
-        tech: ['PostgreSQL', 'Supabase', 'Edge Functions'],
-        links: [{ label: 'Visit website', href: 'https://www.kamisorism.com/' }],
-        image: '/media/kamisori.jpg',
-        imageAlt: 'Kamisori homepage: a black and white campaign frame with the line All about Kamisori.',
-        imageRatio: 1440 / 900,
-        visual: { bg: '#1B1B1F', fg: '#FFF6EA', accent: '#F6C945', pattern: 'stripes' },
     },
     {
         id: 'dental',

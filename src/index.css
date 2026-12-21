@@ -2,43 +2,45 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Palette: change these channels to re-theme the whole site. */
+/* marco.fyi exact light bento design tokens paired with Google Sans Flex (Antigravity font) */
 :root {
-  --bg: 123 67 42;
-  --fg: 255 246 234;
-  --muted: 240 207 174;
-  --line: 176 112 80;
-  --panel: 104 54 34;
-  --ink: 38 20 12;
+  --bg: 255 255 255;
+  --fg: 0 0 0;
+  --muted: 112 112 112;
+  --line: 229 229 232;
+  --panel: 247 247 249;
+  --ink: 0 0 0;
   --win-green: 200 230 160;
   --win-forest: 47 111 85;
-  --win-blue: 53 99 233;
+  --win-blue: 74 153 233;
   --win-sun: 246 201 69;
 }
 
 @layer base {
   html {
-    background: rgb(var(--bg));
+    background: #ffffff;
+    color: #000000;
+    font-family: 'Google Sans Flex', 'Google Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   }
 
   body {
     @apply bg-bg text-fg font-sans antialiased;
     overflow-x: hidden;
     letter-spacing: -0.01em;
+    font-variation-settings: 'wght' 400, 'wdth' 100, 'opsz' 14;
   }
 
   ::selection {
-    background: rgb(var(--win-sun));
-    color: rgb(var(--ink));
+    background: #000000;
+    color: #ffffff;
   }
 
-  a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
-    outline: 2px solid rgb(var(--win-sun));
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #0078ff;
     outline-offset: 3px;
-  }
-
-  .pill-cursor, .pill-cursor * {
-    cursor: none !important;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -46,38 +48,76 @@
       scroll-behavior: auto !important;
     }
     .animate-marquee,
-    .animate-pulse {
+    .animate-pulse,
+    .imessage-dot {
       animation: none !important;
     }
   }
 }
 
 @layer components {
-  /* Flat outlined pill used by buttons and chips. */
-  .liquid-pill {
-    @apply rounded-full border border-line bg-transparent text-fg;
-    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  .bento-tile {
+    background-color: #f7f7f9;
+    border-radius: 32px;
   }
 
-  a.liquid-pill:hover, button.liquid-pill:hover {
-    @apply bg-fg text-ink border-fg;
+  .pill-btn {
+    border: 2px solid rgba(0, 0, 0, 0.1);
+    border-radius: 56px;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .pill-btn:hover {
+    background-color: #000000;
+    border-color: #000000;
+    color: #ffffff;
+  }
+
+  .app-badge {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+
+  .app-badge:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    transform: scale(1.03);
+  }
+
+  .liquid-pill {
+    @apply rounded-full border border-black/15 bg-transparent text-black;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  a.liquid-pill:hover,
+  button.liquid-pill:hover {
+    @apply bg-black text-white border-black;
   }
 
   .mono-label {
-    @apply font-mono text-[11px] uppercase tracking-[0.08em] text-muted;
+    @apply font-mono text-[11px] uppercase tracking-[0.08em] text-[#747474];
   }
+}
 
-  .avatar-motion {
-    transform-origin: center center;
+@keyframes imessageBounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.45;
   }
+  30% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
 
-  @media (prefers-reduced-motion: no-preference) {
-    .avatar-motion {
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .avatar-motion:hover,
-    .avatar-motion:focus-visible {
-      transform: rotate(-2.8deg) scale(1.045);
-    }
-  }
+.imessage-dot {
+  animation: imessageBounce 1.35s infinite ease-in-out;
+}
+.imessage-dot:nth-child(2) {
+  animation-delay: 0.18s;
+}
+.imessage-dot:nth-child(3) {
+  animation-delay: 0.36s;
 }

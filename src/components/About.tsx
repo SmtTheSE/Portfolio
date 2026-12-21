@@ -33,8 +33,11 @@ const About = () => (
 
         <div className="pt-12">
             <GroupLabel>Education</GroupLabel>
+            <Row label="University of Sunderland, UK">
+                BSc (Hons) Computer Systems Engineering <Muted>/ Expected Jan 2028</Muted>
+            </Row>
             <Row label="Saigon Business School">
-                BS Data Science <Muted>/ Expected 2027</Muted>
+                Higher National Diploma (HND) in Computing (Data Analytics) <Muted>/ 2025 &ndash; 2026</Muted>
             </Row>
             <Row label="University of Computer Studies, Yangon">
                 BS Software Engineering <Muted>/ 2022 &ndash; 2024</Muted>

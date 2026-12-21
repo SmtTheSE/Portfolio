@@ -80,9 +80,14 @@ EXPERIENCE = [
 
 EDUCATION = [
     {
-        "degree": "B.S. Data Science",
+        "degree": "BSc (Hons) Computer Systems Engineering",
+        "school": "University of Sunderland, UK",
+        "dates": "Expected Jan 2028",
+    },
+    {
+        "degree": "HND in Computing (Data Analytics)",
         "school": "Saigon Business School, Vietnam",
-        "dates": "Expected 2027",
+        "dates": "2025 -- 2026",
     },
     {
         "degree": "B.S. Software Engineering",
